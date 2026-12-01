@@ -25,10 +25,11 @@ jobs:
         with:
           install_args: bun node aqua:rhysd/actionlint aqua:zizmorcore/zizmor aqua:lycheeverse/lychee aqua:gitleaks/gitleaks
           cache: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.3
         with:
+          version: v0.18.3
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.3
         with:
           luau-ast: "true"
           woof: "false"
@@ -36,4 +37,4 @@ jobs:
         run: |
           mkdir -p ../sergeant/dist/npm
           npm pack --ignore-scripts --pack-destination ../sergeant/dist/npm @sgt-build/tsconfig@0.15.0 @sgt-build/oxlint-config@0.15.0
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.3
