@@ -29,6 +29,8 @@ jobs:
           install_args: bun node aqua:rhysd/actionlint aqua:zizmorcore/zizmor aqua:lycheeverse/lychee aqua:gitleaks/gitleaks
           cache: false
       - uses: Braden1996/sergeant-releases/actions/setup@v0.18.2
+        with:
+          seal-sysctl: "true"
       - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.2
         with:
           luau-ast: "true"
