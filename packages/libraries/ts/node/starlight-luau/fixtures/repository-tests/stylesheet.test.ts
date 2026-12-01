@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const STYLESHEET = join(dirname(fileURLToPath(import.meta.url)), "..", "styles", "luau.css");
+const STYLESHEET = join(dirname(fileURLToPath(import.meta.url)), "../../src/styles/luau.css");
 
 describe("luau.css", () => {
   const css = readFileSync(STYLESHEET, "utf8");

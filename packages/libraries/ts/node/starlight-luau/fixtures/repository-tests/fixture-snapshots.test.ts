@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { EXPECTED, generateFixtures } from "../testing/fixture-generation.ts";
+import { EXPECTED, generateFixtures } from "../../src/testing/fixture-generation.ts";
 
 const generation = generateFixtures();
 
