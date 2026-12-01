@@ -10,6 +10,26 @@
   },
   "cache": { "untrackable": "degrade" },
   "tasks": {
+    "repository-tests": {
+      "description": "Run fixture-dependent Bun tests on the repository.",
+      "check": true,
+      "cache": false,
+      "run": [
+        "bun",
+        "test",
+        "./packages/libraries/ts/node/starlight-luau/fixtures/repository-tests/fixture-snapshots.test.ts",
+        "./packages/libraries/ts/node/starlight-luau/fixtures/repository-tests/stylesheet.test.ts",
+      ],
+      "inputs": [
+        "packages/libraries/ts/node/starlight-luau/fixtures/repository-tests/**",
+        "packages/libraries/ts/node/starlight-luau/src/**",
+        "packages/libraries/ts/node/starlight-luau/package.json",
+        "fixtures/src/**",
+        "fixtures/docs/**",
+        "fixtures/expected/**",
+      ],
+      "tools": ["luau-ast"],
+    },
     "banner-fresh": {
       "run": ["bun", "scripts/banner.ts", "--check"],
       "inputs": ["scripts/banner.ts", ".github/banner.svg", "packages/libraries/ts/node/starlight-luau/package.json"],
