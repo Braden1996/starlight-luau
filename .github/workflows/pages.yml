@@ -31,7 +31,7 @@ jobs:
         with:
           install_args: bun node
           cache: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.21.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.21.1
       - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.21.0
         with:
           luau-ast: "true"
