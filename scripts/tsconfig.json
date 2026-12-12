@@ -1,5 +1,0 @@
-{
-  "extends": ["../tsconfig.base.json", "@sgt-build/tsconfig/node"],
-  "compilerOptions": { "types": ["bun", "node"] },
-  "include": ["*.ts"]
-}
