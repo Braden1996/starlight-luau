@@ -18,11 +18,12 @@
     }
   },
   "devDependencies": {
-    "@sgt-build/oxlint-config": "0.15.0",
-    "@sgt-build/tsconfig": "0.15.0",
+    "@sgt-build/oxlint-config": "0.24.0",
+    "@sgt-build/tsconfig": "0.24.0",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "oxlint": "1.95.0",
-    "oxlint-tsgolint": "7.0.2009"
+    "oxlint-tsgolint": "7.0.2009",
+    "starlight-luau": "workspace:*"
   }
 }
