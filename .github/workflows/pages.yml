@@ -31,8 +31,8 @@ jobs:
         with:
           install_args: bun node
           cache: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.23.0
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.23.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.24.0
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.24.0
         with:
           luau-ast: "true"
           woof: "false"
@@ -41,7 +41,7 @@ jobs:
           mkdir -p ../sergeant/dist/npm
           npm pack --ignore-scripts --pack-destination ../sergeant/dist/npm @sgt-build/tsconfig@0.15.0 @sgt-build/oxlint-config@0.15.0
       - run: sgt --no-daemon install --frozen
-      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.23.0
+      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.24.0
         id: pages
         with:
           unit: "@starlight-luau/demo"
