@@ -23,7 +23,6 @@
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "oxlint": "1.95.0",
-    "oxlint-tsgolint": "7.0.2009",
-    "starlight-luau": "workspace:*"
+    "oxlint-tsgolint": "7.0.2009"
   }
 }
