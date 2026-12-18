@@ -31,13 +31,13 @@ jobs:
         with:
           install_args: bun node
           cache: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.27.0
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.27.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.27.1
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.27.1
         with:
           luau-ast: "true"
           woof: "false"
       - run: sgt --no-daemon install --frozen
-      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.27.0
+      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.27.1
         id: pages
         with:
           unit: "@starlight-luau/demo"
