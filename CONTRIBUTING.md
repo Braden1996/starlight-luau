@@ -2,9 +2,7 @@
 
 ## Setup
 
-Install the tools with [mise](https://mise.jdx.dev). The two Sergeant config tarballs pinned in
-`package.json` live in `../sergeant/dist/npm/`. Pack them from a sibling Sergeant v0.15.0 checkout or fetch
-the published versions with `npm pack`.
+Install the tools with [mise](https://mise.jdx.dev). `sgt install --frozen` installs the pinned presets from npm.
 
 ```sh
 mise install
