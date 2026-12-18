@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-18
+
+### Changed
+
+- The release tests the Node entry point from the packed archive. CI and the documentation build use Sergeant 0.27.1.
+
 ## [0.3.0] - 2026-11-16
 
 ### Changed
@@ -41,7 +47,8 @@ All notable changes to this project are documented here. The format follows
 - Examples from colocated unit tests: test names as behaviour descriptions and test bodies as code.
 - `generateApi`, for building pages without the plugin.
 
-[Unreleased]: https://github.com/Braden1996/starlight-luau/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Braden1996/starlight-luau/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/Braden1996/starlight-luau/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Braden1996/starlight-luau/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Braden1996/starlight-luau/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Braden1996/starlight-luau/releases/tag/v0.1.0

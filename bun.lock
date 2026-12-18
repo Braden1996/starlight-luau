@@ -15,7 +15,7 @@
     },
     "packages/libraries/ts/node/starlight-luau": {
       "name": "starlight-luau",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "devDependencies": {
         "@astrojs/starlight": "catalog:",
         "@types/bun": "catalog:",
