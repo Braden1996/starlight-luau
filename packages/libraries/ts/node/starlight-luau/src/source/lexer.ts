@@ -1,4 +1,4 @@
-export type TokenKind = "name" | "number" | "string" | "symbol";
+type TokenKind = "name" | "number" | "string" | "symbol";
 
 export interface Token {
   readonly kind: TokenKind;

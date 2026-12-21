@@ -144,7 +144,7 @@ function listItems(pack: TypePack, link: ReferenceLinker): readonly Doc[] {
   return pack.tail === undefined ? types : [...types, tailDoc(pack.tail, link)];
 }
 
-export function packArgumentDoc(pack: TypePack, link: ReferenceLinker): Doc {
+function packArgumentDoc(pack: TypePack, link: ReferenceLinker): Doc {
   return pack.kind === "list" ? bracketed("(", listItems(pack, link), ")") : tailDoc(pack, link);
 }
 

@@ -3,7 +3,7 @@ import { scopeOfType } from "../link/api-index.ts";
 import type { LuauType, TableType } from "../model/luau-type.ts";
 import type { TypeAliasEntry } from "../model/module-api.ts";
 
-export interface Variant {
+interface Variant {
   readonly tag: string;
   readonly member: LuauType;
   readonly scope: Scope;

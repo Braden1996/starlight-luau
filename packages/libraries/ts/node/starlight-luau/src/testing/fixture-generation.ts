@@ -6,11 +6,11 @@ import { DEFAULT_EXAMPLE_PATTERNS, DEFAULT_TEST_FUNCTIONS, sourceLinkFromTemplat
 import { createRoutes } from "../render/routes.ts";
 import type { StatusLevel } from "../status/api-status.ts";
 
-export const FIXTURES: string = fileURLToPath(new URL("../../../../../../../fixtures/", import.meta.url));
+const FIXTURES: string = fileURLToPath(new URL("../../../../../../../fixtures/", import.meta.url));
 const DATA = `${FIXTURES}tests/fixtures`;
 export const EXPECTED: string = `${DATA}/expected`;
 
-export const FIXTURE_STATUS_LEVELS: readonly StatusLevel[] = [
+const FIXTURE_STATUS_LEVELS: readonly StatusLevel[] = [
   {
     id: "modelled",
     label: "Modelled",

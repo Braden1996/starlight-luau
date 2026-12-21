@@ -23,4 +23,22 @@ return Harness.spec(function(t: Harness.T)
 		local placement = Inventory.place(Shape.square(1), 4, 5)
 		t.equal(placement.at, { x = 4, y = 5 })
 	end)
+
+	t.test("stamp leaves the original item unchanged", function()
+		local item = { name = "key" }
+		t.equal(Inventory.stamp(item, 42), { name = "key", stamp = 42 })
+		t.equal(item, { name = "key" })
+	end)
+
+	t.test("split returns multiple values and accepts a custom separator", function()
+		local first, second = Inventory.split("key,torch")
+		t.equal(first, "key")
+		t.equal(second, "torch")
+		t.equal({ Inventory.split("a|b|c", "|") }, { "a", "b", "c" })
+	end)
+
+	t.test("describe formats an entry for a label or a list", function()
+		t.equal(Inventory.describe(42, "short"), "42")
+		t.equal(Inventory.describe(42, "long"), "entry: 42")
+	end)
 end)

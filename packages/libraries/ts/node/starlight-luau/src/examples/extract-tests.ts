@@ -10,7 +10,7 @@ export interface TestExample {
   readonly mentions: ReadonlySet<string>;
 }
 
-export interface TestConventions {
+interface TestConventions {
   readonly moduleName: string;
   readonly testFunctions: ReadonlySet<string>;
 }

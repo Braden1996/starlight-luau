@@ -3,7 +3,7 @@ import { join, posix } from "node:path";
 
 import type { ModuleFile } from "../parse/parse-module-file.ts";
 
-export interface DiscoveryOptions {
+interface DiscoveryOptions {
   readonly sourceRoot: string;
   readonly include: readonly string[];
   readonly exclude: readonly string[];

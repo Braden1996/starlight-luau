@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import type { ModuleApi } from "../model/module-api.ts";
 import { parseModuleFile } from "../parse/parse-module-file.ts";
 
-export type SnippetFiles = Readonly<Record<string, string>>;
+type SnippetFiles = Readonly<Record<string, string>>;
 
 function moduleNameOf(file: string): string {
   return file.replace(/^.*\//u, "").replace(/\.luau$/u, "");

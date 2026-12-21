@@ -19,7 +19,7 @@ import type { StatusOptions } from "../status/api-status.ts";
 import { loadStatus, unmatchedStatus } from "../status/api-status.ts";
 import { discoverModules, exampleFilesFor } from "./discover-modules.ts";
 
-export interface ExampleOptions {
+interface ExampleOptions {
   readonly patterns: readonly string[];
   readonly testFunctions: readonly string[];
 }

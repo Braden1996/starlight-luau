@@ -17,12 +17,12 @@ export interface TypeReference {
   readonly arguments: readonly TypeArgument[];
 }
 
-export interface StringSingleton {
+interface StringSingleton {
   readonly kind: "string-singleton";
   readonly value: string;
 }
 
-export interface BooleanSingleton {
+interface BooleanSingleton {
   readonly kind: "boolean-singleton";
   readonly value: boolean;
 }
@@ -45,7 +45,7 @@ export interface TableType {
   readonly indexer: TableIndexer | undefined;
 }
 
-export interface ArrayType {
+interface ArrayType {
   readonly kind: "array";
   readonly element: LuauType;
 }
@@ -64,26 +64,26 @@ export interface FunctionType {
   readonly returns: TypePack;
 }
 
-export interface UnionType {
+interface UnionType {
   readonly kind: "union";
   readonly members: readonly LuauType[];
 }
 
-export interface IntersectionType {
+interface IntersectionType {
   readonly kind: "intersection";
   readonly members: readonly LuauType[];
 }
 
-export interface OptionalMarker {
+interface OptionalMarker {
   readonly kind: "optional";
 }
 
-export interface TypeofType {
+interface TypeofType {
   readonly kind: "typeof";
   readonly expression: string;
 }
 
-export interface GroupType {
+interface GroupType {
   readonly kind: "group";
   readonly inner: LuauType;
 }
@@ -107,12 +107,12 @@ export interface TypeList {
   readonly tail: TypePack | undefined;
 }
 
-export interface VariadicPack {
+interface VariadicPack {
   readonly kind: "variadic";
   readonly element: LuauType;
 }
 
-export interface GenericPack {
+interface GenericPack {
   readonly kind: "generic-pack";
   readonly name: string;
 }

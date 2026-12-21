@@ -22,7 +22,7 @@ import type { DecodeContext } from "./decode-context.ts";
 import { decodeGenericPacks, decodeGenerics, decodePack, decodeType } from "./decode-type.ts";
 import { readRequires } from "./read-requires.ts";
 
-export interface ModuleSource {
+interface ModuleSource {
   readonly name: string;
   readonly file: string;
   readonly root: JsonNode;

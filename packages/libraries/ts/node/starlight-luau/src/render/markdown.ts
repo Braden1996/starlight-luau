@@ -1,6 +1,6 @@
 import { escapeHtml } from "./html.ts";
 
-export type FrontmatterValue = string | number | boolean | { readonly [key: string]: FrontmatterValue };
+type FrontmatterValue = string | number | boolean | { readonly [key: string]: FrontmatterValue };
 
 function yamlLines(key: string, value: FrontmatterValue, depth: number): readonly string[] {
   const prefix = `${"  ".repeat(depth)}${key}:`;

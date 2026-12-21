@@ -1,6 +1,6 @@
 import type { FunctionEntry, ModuleApi, TypeEntry } from "../model/module-api.ts";
 
-export interface RouteOptions {
+interface RouteOptions {
   readonly base: string;
   readonly output: string;
   readonly trailingSlash: boolean;

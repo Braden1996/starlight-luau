@@ -177,6 +177,19 @@ t.equal(finished, false)
 
 <pre class="sl-luau-signature"><code><span class="luau-keyword">function</span> Inventory.stamp&lt;<span class="luau-generic">T</span>&gt;(<span class="luau-parameter">value</span>: <span class="luau-generic">T</span>, <span class="luau-parameter">stamp</span>: <span class="luau-builtin">number</span>): <a class="luau-type" href="/api/inventory/#type-Stamped">Stamped</a>&lt;<span class="luau-generic">T</span>&gt;</code></pre>
 
+#### Examples
+
+<details>
+<summary>stamp leaves the original item unchanged</summary>
+
+```luau
+local item = { name = "key" }
+t.equal(Inventory.stamp(item, 42), { name = "key", stamp = 42 })
+t.equal(item, { name = "key" })
+```
+
+</details>
+
 <p class="sl-luau-source"><a href="https://github.com/Braden1996/starlight-luau/blob/main/fixtures/src/Inventory.luau#L51">Source: Inventory.luau, line 51</a></p>
 
 <a id="place" class="sl-luau-anchor"></a>
@@ -209,6 +222,20 @@ t.equal(placement.at, { x = 4, y = 5 })
 
 <pre class="sl-luau-signature"><code><span class="luau-keyword">function</span> Inventory.split(<span class="luau-parameter">text</span>: <span class="luau-builtin">string</span>, <span class="luau-parameter">separator</span>: <span class="luau-builtin">string</span>?): ...<span class="luau-builtin">string</span></code></pre>
 
+#### Examples
+
+<details>
+<summary>split returns multiple values and accepts a custom separator</summary>
+
+```luau
+local first, second = Inventory.split("key,torch")
+t.equal(first, "key")
+t.equal(second, "torch")
+t.equal({ Inventory.split("a|b|c", "|") }, { "a", "b", "c" })
+```
+
+</details>
+
 <p class="sl-luau-source"><a href="https://github.com/Braden1996/starlight-luau/blob/main/fixtures/src/Inventory.luau#L61">Source: Inventory.luau, line 61</a></p>
 
 <a id="describe" class="sl-luau-anchor"></a>
@@ -221,5 +248,17 @@ t.equal(placement.at, { x = 4, y = 5 })
   <span class="luau-parameter">entry</span>: <span class="luau-builtin">string</span> | <span class="luau-builtin">number</span> | <span class="luau-builtin">boolean</span> | <span class="luau-builtin">nil</span>,
   <span class="luau-parameter">mode</span>: <span class="luau-string">&quot;short&quot;</span> | <span class="luau-string">&quot;long&quot;</span>
 ): <span class="luau-builtin">string</span></code></pre>
+
+#### Examples
+
+<details>
+<summary>describe formats an entry for a label or a list</summary>
+
+```luau
+t.equal(Inventory.describe(42, "short"), "42")
+t.equal(Inventory.describe(42, "long"), "entry: 42")
+```
+
+</details>
 
 <p class="sl-luau-source"><a href="https://github.com/Braden1996/starlight-luau/blob/main/fixtures/src/Inventory.luau#L65">Source: Inventory.luau, line 65</a></p>

@@ -174,4 +174,16 @@ t.equal(Shape.area(Shape.circle(1)), math.pi)
 
 <p class="sl-luau-generics"><code>S</code> is inferred as a whole type and read through <a href="/api/shape/#type-KindOf"><code>KindOf</code></a>.</p>
 
+#### Examples
+
+<details>
+<summary>kind returns the tag of each shape</summary>
+
+```luau
+t.equal(Shape.kind(Shape.circle(2)), "Circle")
+t.equal(Shape.kind(Shape.square(3)), "Square")
+```
+
+</details>
+
 <p class="sl-luau-source"><a href="https://github.com/Braden1996/starlight-luau/blob/main/fixtures/src/Shape.luau#L31">Source: Shape.luau, line 31</a></p>

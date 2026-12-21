@@ -108,7 +108,7 @@ function decodeFunctionType(node: JsonNode, context: DecodeContext): FunctionTyp
   };
 }
 
-export function decodeTypeList(node: JsonNode, context: DecodeContext): TypeList {
+function decodeTypeList(node: JsonNode, context: DecodeContext): TypeList {
   const tail = optionalNodeField(node, "tailType");
   return {
     kind: "list",

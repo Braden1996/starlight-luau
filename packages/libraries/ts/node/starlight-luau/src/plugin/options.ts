@@ -13,7 +13,7 @@ export interface StatusUserOptions {
   readonly unlisted?: string;
 }
 
-export interface ResolvedStatusOptions {
+interface ResolvedStatusOptions {
   readonly file: string;
   readonly levels: readonly StatusLevel[];
   readonly unlisted: string | undefined;
