@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import { withLuauFile } from "../testing/parse-snippet.ts";
 import { nodeArrayField, nodeType } from "./json-node.ts";
-import { LuauAstError, readAstRoot } from "./run-luau-ast.ts";
+import { readAstRoot } from "./run-luau-ast.ts";
 
 describe("readAstRoot", () => {
   test("returns the root block of a parsed file", () => {
@@ -12,7 +12,8 @@ describe("readAstRoot", () => {
   });
 
   test("wraps a missing executable in a LuauAstError naming the file", () => {
-    expect(() => readAstRoot("luau-ast-does-not-exist", "x.luau")).toThrow(LuauAstError);
-    expect(() => readAstRoot("luau-ast-does-not-exist", "x.luau")).toThrow("x.luau");
+    expect(() => readAstRoot("luau-ast-does-not-exist", "x.luau")).toThrow(
+      expect.objectContaining({ name: "LuauAstError", message: "luau-ast could not parse x.luau" }),
+    );
   });
 });

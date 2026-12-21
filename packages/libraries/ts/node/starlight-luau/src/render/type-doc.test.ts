@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
 
 import type { TypeReference } from "../model/luau-type.ts";
+import { layoutAsText } from "../testing/layout-as-text.ts";
 import { typeOf } from "../testing/parse-snippet.ts";
-import { layout, layoutAsText } from "./layout.ts";
+import { layout } from "./layout.ts";
 import type { LinkTarget } from "./type-doc.ts";
 import { quoteString, typeDoc } from "./type-doc.ts";
 

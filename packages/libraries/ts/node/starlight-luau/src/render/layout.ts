@@ -134,9 +134,3 @@ export function layout(doc: Doc, width: number): readonly LaidOutLine[] {
   }
   return writer.lines;
 }
-
-export function layoutAsText(doc: Doc, width: number): string {
-  return layout(doc, width)
-    .map((laidOut) => " ".repeat(laidOut.depth * INDENT_WIDTH) + laidOut.tokens.map((token) => token.text).join(""))
-    .join("\n");
-}

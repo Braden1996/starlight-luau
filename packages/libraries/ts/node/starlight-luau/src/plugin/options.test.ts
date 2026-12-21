@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { InvalidOptionsError, resolveOptions, sourceLinkFromTemplate } from "./options.ts";
+import { resolveOptions, sourceLinkFromTemplate } from "./options.ts";
 
 describe("resolveOptions", () => {
   test("fills in the defaults", () => {
@@ -33,7 +33,12 @@ describe("resolveOptions", () => {
   });
 
   test("rejects an empty source, an escaping output and a tiny print width", () => {
-    expect(() => resolveOptions({ source: " " })).toThrow(InvalidOptionsError);
+    expect(() => resolveOptions({ source: " " })).toThrow(
+      expect.objectContaining({
+        name: "InvalidOptionsError",
+        message: "starlight-luau: `source` must name the folder that holds your Luau modules",
+      }),
+    );
     expect(() => resolveOptions({ source: "src", output: "../outside" })).toThrow("`output`");
     expect(() => resolveOptions({ source: "src", output: "/" })).toThrow("`output`");
     expect(() => resolveOptions({ source: "src", printWidth: 5 })).toThrow("`printWidth`");

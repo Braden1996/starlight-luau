@@ -4,11 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ModuleApi } from "../model/module-api.ts";
-import { loadProse, stripFrontmatter, unmatchedProse } from "./load-prose.ts";
+import { loadProse, unmatchedProse } from "./load-prose.ts";
 
 const directory = mkdtempSync(join(tmpdir(), "starlight-luau-prose-"));
 mkdirSync(join(directory, "Result", "types"), { recursive: true });
 writeFileSync(join(directory, "Result.md"), "---\ntitle: ignored\n---\nModule prose.\n");
+writeFileSync(join(directory, "Plain.md"), "\nBody --- text\n");
 writeFileSync(join(directory, "Result", "map.md"), "Maps the value.\n");
 writeFileSync(join(directory, "Result", "gone.md"), "Renamed away.\n");
 writeFileSync(join(directory, "Result", "notes.txt"), "Not Markdown.\n");
@@ -62,10 +63,8 @@ describe("loadProse", () => {
   test("names prose files that match no entry", () => {
     expect(unmatchedProse(prose, api)).toEqual(["Result/gone.md", "Result/types/Ok.md"]);
   });
-});
 
-describe("stripFrontmatter", () => {
   test("leaves text without frontmatter alone apart from trimming", () => {
-    expect(stripFrontmatter("\nBody --- text\n")).toBe("Body --- text");
+    expect(loadProse(directory, "Plain").module).toBe("Body --- text");
   });
 });

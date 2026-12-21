@@ -5,7 +5,7 @@ import { asNode, nodeField } from "./json-node.ts";
 
 const MAX_OUTPUT_BYTES = 256 * 1024 * 1024;
 
-export class LuauAstError extends Error {
+class LuauAstError extends Error {
   constructor(file: string, cause: unknown) {
     super(`luau-ast could not parse ${file}`, { cause });
     this.name = "LuauAstError";

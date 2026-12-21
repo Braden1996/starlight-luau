@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 
 import type { FunctionEntry, TypeEntry } from "../model/module-api.ts";
+import { layoutAsText } from "../testing/layout-as-text.ts";
 import { aliasOf, parseSnippet } from "../testing/parse-snippet.ts";
-import { layoutAsText } from "./layout.ts";
 import { aliasSignatureDoc, functionSignatureDoc, typeFunctionSignatureDoc } from "./signature-doc.ts";
 import type { LinkTarget } from "./type-doc.ts";
 

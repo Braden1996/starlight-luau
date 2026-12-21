@@ -21,7 +21,7 @@ function toPosix(path: string): string {
   return path.replaceAll("\\", "/");
 }
 
-export function moduleNameOf(file: string): string {
+function moduleNameOf(file: string): string {
   const withoutExtension = file.replace(LUAU_EXTENSION, "");
   return withoutExtension.endsWith("/init") ? withoutExtension.slice(0, -"/init".length) : withoutExtension;
 }

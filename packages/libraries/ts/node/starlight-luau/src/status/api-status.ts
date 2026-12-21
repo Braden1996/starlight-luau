@@ -30,7 +30,7 @@ export interface ApiStatus {
   readonly modules: ReadonlyMap<string, ReadonlyMap<string, FunctionStatus>>;
 }
 
-export class StatusFileError extends Error {
+class StatusFileError extends Error {
   constructor(file: string, message: string, options?: ErrorOptions) {
     super(`starlight-luau: status file ${file}: ${message}`, options);
     this.name = "StatusFileError";
@@ -97,7 +97,7 @@ function decodeModule(
   );
 }
 
-export function decodeStatus(json: unknown, options: StatusOptions): ApiStatus {
+function decodeStatus(json: unknown, options: StatusOptions): ApiStatus {
   const fail = (message: string): StatusFileError => new StatusFileError(options.file, message);
   if (!isJsonObject(json)) {
     throw fail("must map module names to { function: level } objects");

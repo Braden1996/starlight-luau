@@ -1,9 +1,8 @@
 import { describe, expect, test } from "bun:test";
 
 import type { FunctionEntry, ModuleApi } from "../model/module-api.ts";
-import type { StatusLevel } from "../status/api-status.ts";
-import { decodeStatus } from "../status/api-status.ts";
-import { moduleStatusCounts, moduleStatusSummary, statusBadge, statusLegend, statusLine } from "./status-badge.ts";
+import type { ApiStatus, StatusLevel } from "../status/api-status.ts";
+import { moduleStatusSummary, statusLegend, statusLine } from "./status-badge.ts";
 
 const modelled: StatusLevel = {
   id: "modelled",
@@ -40,50 +39,55 @@ const frame: ModuleApi = {
   functions: ["Show", "Hide", "SetAlpha"].map(functionEntry),
 };
 
-describe("statusBadge", () => {
+const modelledBadge =
+  '<span class="sl-luau-status sl-luau-status-success" data-status="modelled" title="Behaves like the game.">Modelled</span>';
+const notFakedBadge =
+  '<span class="sl-luau-status sl-luau-status-danger" data-status="not-faked">Not &lt;faked&gt;</span>';
+
+describe("statusLine", () => {
   test("renders the label with the tone class, the level id and the description as a tooltip", () => {
-    expect(statusBadge(modelled)).toBe(
-      '<span class="sl-luau-status sl-luau-status-success" data-status="modelled" title="Behaves like the game.">Modelled</span>',
+    expect(statusLine({ level: modelled, note: undefined })).toBe(
+      `<p class="sl-luau-status-line">${modelledBadge}</p>`,
     );
   });
 
   test("escapes the label and leaves out an absent description", () => {
-    expect(statusBadge(notFaked)).toBe(
-      '<span class="sl-luau-status sl-luau-status-danger" data-status="not-faked">Not &lt;faked&gt;</span>',
+    expect(statusLine({ level: notFaked, note: undefined })).toBe(
+      `<p class="sl-luau-status-line">${notFakedBadge}</p>`,
     );
   });
-});
 
-describe("statusLine", () => {
   test("is absent without a status, and carries the escaped note when there is one", () => {
     expect(statusLine(undefined)).toBeUndefined();
     expect(statusLine({ level: modelled, note: "Ignores <alpha>." })).toBe(
-      `<p class="sl-luau-status-line">${statusBadge(modelled)} Ignores &lt;alpha&gt;.</p>`,
+      `<p class="sl-luau-status-line">${modelledBadge} Ignores &lt;alpha&gt;.</p>`,
     );
   });
 });
 
 describe("module summaries", () => {
-  const status = decodeStatus(
-    { Frame: { Show: "modelled", Hide: "modelled" } },
-    { file: "status.json", levels: [modelled, notFaked], unlisted: "not-faked" },
-  );
+  const listed = new Map([
+    ["Show", { level: modelled, note: undefined }],
+    ["Hide", { level: modelled, note: undefined }],
+  ]);
+  const status: ApiStatus = {
+    levels: [modelled, notFaked],
+    unlisted: notFaked,
+    modules: new Map([[frame.name, listed]]),
+  };
 
-  test("count each level in level order, leaving out levels with no functions", () => {
-    expect(moduleStatusCounts(status, frame)).toEqual([
-      { level: modelled, count: 2 },
-      { level: notFaked, count: 1 },
-    ]);
-    expect(moduleStatusCounts(status, { ...frame, functions: [] })).toEqual([]);
+  test("omit zero-count levels and leave modules without functions empty", () => {
+    expect(moduleStatusSummary({ ...status, unlisted: undefined }, frame)).toBe(`${modelledBadge} 2`);
+    expect(moduleStatusSummary(status, { ...frame, functions: [] })).toBe("");
   });
 
-  test("render as badges followed by counts", () => {
-    expect(moduleStatusSummary(status, frame)).toBe(`${statusBadge(modelled)} 2 ${statusBadge(notFaked)} 1`);
+  test("render counts in level order, including unlisted functions", () => {
+    expect(moduleStatusSummary(status, frame)).toBe(`${modelledBadge} 2 ${notFakedBadge} 1`);
   });
 
   test("come with a legend of every level", () => {
     const legend = statusLegend(status);
-    expect(legend).toContain(`<tr><td>${statusBadge(modelled)}</td><td>Behaves like the game.</td></tr>`);
-    expect(legend).toContain(`<tr><td>${statusBadge(notFaked)}</td><td></td></tr>`);
+    expect(legend).toContain(`<tr><td>${modelledBadge}</td><td>Behaves like the game.</td></tr>`);
+    expect(legend).toContain(`<tr><td>${notFakedBadge}</td><td></td></tr>`);
   });
 });

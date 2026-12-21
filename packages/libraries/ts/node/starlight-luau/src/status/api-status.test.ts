@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { FunctionEntry, ModuleApi } from "../model/module-api.ts";
-import type { StatusLevel, StatusOptions } from "./api-status.ts";
-import { decodeStatus, loadStatus, StatusFileError, statusOf, unmatchedStatus } from "./api-status.ts";
+import type { ApiStatus, StatusLevel, StatusOptions } from "./api-status.ts";
+import { loadStatus, statusOf, unmatchedStatus } from "./api-status.ts";
 
 const modelled: StatusLevel = {
   id: "modelled",
@@ -19,8 +19,9 @@ const guessed: StatusLevel = {
   tone: "caution",
   description: undefined,
 };
+const directory = mkdtempSync(join(tmpdir(), "starlight-luau-status-"));
 const options: StatusOptions = {
-  file: "status.json",
+  file: join(directory, "status.json"),
   levels: [modelled, guessed],
   unlisted: undefined,
 };
@@ -49,18 +50,18 @@ function moduleApi(name: string, functions: readonly string[]): ModuleApi {
   };
 }
 
-const directory = mkdtempSync(join(tmpdir(), "starlight-luau-status-"));
-
 afterAll(() => {
   rmSync(directory, { recursive: true, force: true });
 });
 
-describe("decodeStatus", () => {
+function loadFixture(value: unknown, settings: StatusOptions = options): ApiStatus {
+  writeFileSync(settings.file, JSON.stringify(value));
+  return loadStatus(settings);
+}
+
+describe("loadStatus", () => {
   test("reads a level name or a level with a note", () => {
-    const status = decodeStatus(
-      { Frame: { Show: "modelled", Hide: { level: "guessed", note: "No animation." } } },
-      options,
-    );
+    const status = loadFixture({ Frame: { Show: "modelled", Hide: { level: "guessed", note: "No animation." } } });
     expect(statusOf(status, { name: "Frame" }, "Show")).toEqual({
       level: modelled,
       note: undefined,
@@ -72,8 +73,8 @@ describe("decodeStatus", () => {
   });
 
   test("leaves unlisted functions without a status unless `unlisted` names a level", () => {
-    expect(statusOf(decodeStatus({}, options), { name: "Frame" }, "Show")).toBeUndefined();
-    const fallback = decodeStatus({}, { ...options, unlisted: "guessed" });
+    expect(statusOf(loadFixture({}), { name: "Frame" }, "Show")).toBeUndefined();
+    const fallback = loadFixture({}, { ...options, unlisted: "guessed" });
     expect(statusOf(fallback, { name: "Frame" }, "Show")).toEqual({
       level: guessed,
       note: undefined,
@@ -81,25 +82,26 @@ describe("decodeStatus", () => {
   });
 
   test("rejects unknown levels and malformed entries, naming where", () => {
-    expect(() => decodeStatus({ Frame: { Show: "faked" } }, options)).toThrow(
+    expect(() => loadFixture({ Frame: { Show: "faked" } })).toThrow(
       'Frame.Show: "faked" is not one of the levels "modelled", "guessed"',
     );
-    expect(() => decodeStatus({ Frame: { Show: 3 } }, options)).toThrow("Frame.Show must be a level name");
-    expect(() => decodeStatus({ Frame: { Show: { level: "modelled", note: 1 } } }, options)).toThrow(
+    expect(() => loadFixture({ Frame: { Show: 3 } })).toThrow("Frame.Show must be a level name");
+    expect(() => loadFixture({ Frame: { Show: { level: "modelled", note: 1 } } })).toThrow(
       "Frame.Show.note must be a string",
     );
-    expect(() => decodeStatus({ Frame: ["Show"] }, options)).toThrow("Frame must map function names");
-    expect(() => decodeStatus([], options)).toThrow(StatusFileError);
-    expect(() => decodeStatus({}, { ...options, unlisted: "missing" })).toThrow('"missing" is not one of');
+    expect(() => loadFixture({ Frame: ["Show"] })).toThrow("Frame must map function names");
+    expect(() => loadFixture([])).toThrow(
+      expect.objectContaining({
+        name: "StatusFileError",
+        message: `starlight-luau: status file ${options.file}: must map module names to { function: level } objects`,
+      }),
+    );
+    expect(() => loadFixture({}, { ...options, unlisted: "missing" })).toThrow('"missing" is not one of');
   });
-});
 
-describe("loadStatus", () => {
-  test("reads the JSON file", () => {
-    const file = join(directory, "status.json");
-    writeFileSync(file, '{ "Frame": { "Show": "modelled" } }');
-    const status = loadStatus({ ...options, file });
-    expect(statusOf(status, { name: "Frame" }, "Show")?.level).toBe(modelled);
+  test("names a missing status file", () => {
+    const file = join(directory, "missing.json");
+    expect(() => loadStatus({ ...options, file })).toThrow(`status file ${file}`);
   });
 
   test("names the file when the JSON does not parse", () => {
@@ -111,7 +113,7 @@ describe("loadStatus", () => {
 
 describe("unmatchedStatus", () => {
   test("lists modules and functions the API does not have", () => {
-    const status = decodeStatus({ Frame: { Show: "modelled", Gone: "guessed" }, Missing: { Any: "guessed" } }, options);
+    const status = loadFixture({ Frame: { Show: "modelled", Gone: "guessed" }, Missing: { Any: "guessed" } });
     expect(unmatchedStatus(status, [moduleApi("Frame", ["Show"])])).toEqual(["Frame.Gone", "Missing"]);
   });
 });

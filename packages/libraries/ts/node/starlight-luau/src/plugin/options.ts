@@ -59,7 +59,7 @@ export interface ResolvedOptions {
 export const DEFAULT_EXAMPLE_PATTERNS = ["{dir}/{name}.spec.luau", "{dir}/{name}.test.luau"] as const;
 export const DEFAULT_TEST_FUNCTIONS = ["test", "it"] as const;
 
-export class InvalidOptionsError extends Error {
+class InvalidOptionsError extends Error {
   constructor(message: string) {
     super(`starlight-luau: ${message}`);
     this.name = "InvalidOptionsError";

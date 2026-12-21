@@ -3,9 +3,9 @@ import { dirname, join } from "node:path";
 
 import type { GeneratedPage } from "./generate-api.ts";
 
-export const MARKER_FILE = ".starlight-luau";
+const MARKER_FILE = ".starlight-luau";
 
-export class UnsafeOutputError extends Error {
+class UnsafeOutputError extends Error {
   constructor(directory: string) {
     super(
       `${directory} already has content that starlight-luau did not write. Choose an empty \`output\` folder, or delete this one.`,

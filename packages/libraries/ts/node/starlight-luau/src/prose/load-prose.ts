@@ -12,7 +12,7 @@ export interface ModuleProse {
 const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---\r?\n/u;
 const EMPTY_PROSE: ModuleProse = { module: undefined, functions: new Map(), types: new Map() };
 
-export function stripFrontmatter(markdown: string): string {
+function stripFrontmatter(markdown: string): string {
   return markdown.replace(FRONTMATTER, "").trim();
 }
 

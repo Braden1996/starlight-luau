@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { discoverModules, exampleFilesFor, moduleNameOf } from "./discover-modules.ts";
+import { discoverModules, exampleFilesFor } from "./discover-modules.ts";
 
 const root = mkdtempSync(join(tmpdir(), "starlight-luau-discover-"));
 for (const file of ["Result.luau", "Result.spec.luau", "net/Http.luau", "net/init.luau", "notes.md", "legacy.lua"]) {
@@ -22,14 +22,6 @@ const defaults = {
   modules: undefined,
 };
 
-describe("moduleNameOf", () => {
-  test("drops the extension and folds init files into their folder", () => {
-    expect(moduleNameOf("Result.luau")).toBe("Result");
-    expect(moduleNameOf("net/init.luau")).toBe("net");
-    expect(moduleNameOf("legacy.lua")).toBe("legacy");
-  });
-});
-
 describe("discoverModules", () => {
   test("finds included Luau files, minus excluded ones, in sorted order with posix paths", () => {
     expect(discoverModules(defaults).modules.map((module) => [module.name, module.file])).toEqual([
@@ -41,8 +33,8 @@ describe("discoverModules", () => {
   });
 
   test("keeps only the listed modules, in the listed order, and reports missing names", () => {
-    const discovery = discoverModules({ ...defaults, modules: ["net/Http", "Missing", "Result"] });
-    expect(discovery.modules.map((module) => module.name)).toEqual(["net/Http", "Result"]);
+    const discovery = discoverModules({ ...defaults, modules: ["net", "net/Http", "Missing", "legacy", "Result"] });
+    expect(discovery.modules.map((module) => module.name)).toEqual(["net", "net/Http", "legacy", "Result"]);
     expect(discovery.missing).toEqual(["Missing"]);
   });
 });

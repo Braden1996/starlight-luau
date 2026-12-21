@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
 
+import { layoutAsText } from "../testing/layout-as-text.ts";
 import type { Doc } from "./doc.ts";
 import { concat, group, ifBreak, indent, join, line, softline, text } from "./doc.ts";
-import { layout, layoutAsText } from "./layout.ts";
+import { layout } from "./layout.ts";
 
 function list(items: readonly string[]): Doc {
   return group(
