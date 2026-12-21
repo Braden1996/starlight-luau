@@ -2,6 +2,10 @@
   "$schema": "./.sergeant/schema.json",
   "plugins": ["ts", "bun", "oxlint", "astro", "luau", "actionlint", "zizmor", "lychee", "secrets"],
   "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+  "unused": {
+    "enabled": true,
+    "rules": { "testOnly": "error", "devOnly": "error" },
+  },
   "workspace": {
     "libraries": ["fixtures"],
   },
