@@ -12,7 +12,7 @@ describe("the fixture library", () => {
   });
 
   test.each(generation.pages.map((page) => [page.path, page.content] as const))(
-    "%s matches fixtures/expected (run `sgt run snapshots` to update)",
+    "%s matches fixtures/tests/fixtures/expected (run `sgt run snapshots` to update)",
     (path, content) => {
       expect(content).toBe(readFileSync(join(EXPECTED, path), "utf8"));
     },

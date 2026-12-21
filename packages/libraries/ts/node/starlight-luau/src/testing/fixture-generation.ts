@@ -7,7 +7,8 @@ import { createRoutes } from "../render/routes.ts";
 import type { StatusLevel } from "../status/api-status.ts";
 
 export const FIXTURES: string = fileURLToPath(new URL("../../../../../../../fixtures/", import.meta.url));
-export const EXPECTED: string = fileURLToPath(new URL("../../../../../../../fixtures/expected/", import.meta.url));
+const DATA = `${FIXTURES}tests/fixtures`;
+export const EXPECTED: string = `${DATA}/expected`;
 
 export const FIXTURE_STATUS_LEVELS: readonly StatusLevel[] = [
   {
@@ -37,7 +38,7 @@ export function generateFixtures(): Generation {
     include: ["**/*.luau"],
     exclude: ["**/*.spec.luau"],
     modules: ["Shape", "Inventory"],
-    proseRoot: `${FIXTURES}docs/api`,
+    proseRoot: `${DATA}/docs/api`,
     examples: { patterns: DEFAULT_EXAMPLE_PATTERNS, testFunctions: DEFAULT_TEST_FUNCTIONS },
     luauAst: "luau-ast",
     routes: createRoutes({ base: "/", output: "api", trailingSlash: true }),
@@ -46,7 +47,7 @@ export function generateFixtures(): Generation {
       "https://github.com/Braden1996/starlight-luau/blob/main/fixtures/src/{file}#L{line}",
     ),
     status: {
-      file: `${FIXTURES}docs/status.json`,
+      file: `${DATA}/docs/status.json`,
       levels: FIXTURE_STATUS_LEVELS,
       unlisted: "not-faked",
     },

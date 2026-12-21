@@ -19,7 +19,7 @@ See the [Sergeant setup playbooks](https://github.com/Braden1996/sergeant#readme
 
 - Use descriptive names and small functions. Keep tests beside the code and use real `luau-ast` output to cover Luau syntax.
 - Decode unknown JSON with the readers in `src/ast/json-node.ts`.
-- Add fixture cases in `fixtures/src`. When generated pages intentionally change, run `sgt run snapshots` and review the diff in `fixtures/expected/`.
+- Add fixture cases in `fixtures/src`. When generated pages intentionally change, run `sgt run snapshots` and review the diff in `fixtures/tests/fixtures/expected/`.
 
 ## Pull requests
 

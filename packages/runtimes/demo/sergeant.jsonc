@@ -1,7 +1,7 @@
 {
   "name": "@starlight-luau/demo",
   "kind": "astro:app",
-  "reads": ["fixtures/src/**", "fixtures/docs/**"],
+  "reads": ["fixtures/src/**", "fixtures/tests/fixtures/docs/**"],
   "tools": ["luau-ast"],
   "dependencies": ["@starlight-luau/library"],
 }

@@ -15,10 +15,10 @@ export default defineConfig({
         starlightLuau({
           source: "../../../fixtures/src",
           modules: ["Shape", "Inventory"],
-          prose: "../../../fixtures/docs/api",
+          prose: "../../../fixtures/tests/fixtures/docs/api",
           sourceUrl: "https://github.com/Braden1996/starlight-luau/blob/main/fixtures/src/{file}#L{line}",
           status: {
-            file: "../../../fixtures/docs/status.json",
+            file: "../../../fixtures/tests/fixtures/docs/status.json",
             levels: {
               modelled: { label: "Modelled", tone: "success", description: "The fake behaves like the game." },
               recorded: { label: "Recorded", tone: "note", description: "Replays values captured in the game." },

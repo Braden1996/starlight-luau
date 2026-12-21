@@ -1,4 +1,11 @@
 {
   "name": "@starlight-luau/library",
   "kind": "ts:node",
+  "check": {
+    "fixtures": {
+      "run": ["bun", "test", "./fixtures/repository-tests"],
+      "inputs": [{ "project": "@starlight-luau/library" }, { "project": "@starlight-luau/fixtures" }],
+      "tools": ["luau-ast"],
+    },
+  },
 }

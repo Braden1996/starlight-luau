@@ -1,2 +1,2 @@
 [files]
-extend-exclude = ["fixtures/expected/**"]
+extend-exclude = ["fixtures/tests/fixtures/expected/**"]

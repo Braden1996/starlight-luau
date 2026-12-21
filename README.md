@@ -211,7 +211,7 @@ The file maps module names (as in `modules`) to function names, and each functio
 ## What is rendered
 
 Everything comes from the Luau AST (`luau-ast`), checked against the fixture library in [fixtures/](fixtures) and its
-[expected output](fixtures/expected):
+[expected output](fixtures/tests/fixtures/expected):
 
 - **Functions:** every `function Module.name` and `function Module:method` on the table the module returns, in source
   order, with generics, generic packs, typed and untyped parameters, varargs (`...: T`, `...: A...`) and returns
