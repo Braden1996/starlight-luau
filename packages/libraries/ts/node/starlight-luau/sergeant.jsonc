@@ -1,6 +1,19 @@
 {
   "name": "@starlight-luau/library",
   "kind": "ts:node",
+  "test": {
+    "programs": ["luau-ast"],
+    "uncached": [
+      {
+        "files": ["src/ast/run-luau-ast.test.ts"],
+        "reason": "This checks the error for a deliberately missing executable.",
+      },
+      {
+        "files": ["src/generate/discover-modules.test.ts"],
+        "reason": "Module discovery globs a fresh temporary directory created by the test.",
+      },
+    ],
+  },
   "check": {
     "fixtures": {
       "run": ["bun", "test", "./fixtures/repository-tests"],

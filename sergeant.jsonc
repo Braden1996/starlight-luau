@@ -1,31 +1,50 @@
 {
   "$schema": "./.sergeant/schema.json",
-  "plugins": ["ts", "bun", "oxlint", "astro", "luau", "actionlint", "zizmor", "lychee", "secrets"],
-  "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+  "plugins": ["ts", "bun", "oxlint", "syncpack", "astro", "luau", "actionlint", "zizmor", "lychee", "secrets"],
+  "workspace": {
+    "manager": "bun",
+    "libraries": ["fixtures", "packages/libraries/ts/*/*"],
+    "runtimes": ["packages/runtimes/*"],
+  },
+  "lint": {
+    "warnings": "error",
+  },
+  "typescript": {
+    "typeAwareLint": true,
+  },
   "unused": {
     "enabled": true,
-    "rules": { "testOnly": "error", "devOnly": "error" },
-  },
-  "workspace": {
-    "libraries": ["fixtures"],
+    "rules": {
+      "dependencies": "error",
+      "units": "error",
+      "testOnly": "error",
+      "devOnly": "error",
+      "declarations": "error",
+      "members": "error",
+      "subsystems": "error",
+    },
   },
   "boundaries": {
     "noUnitCycles": true,
+    "enforcePublishable": true,
+    "layers": [["@starlight-luau/fixtures"], ["@starlight-luau/library"], ["@starlight-luau/demo"]],
   },
-  "cache": { "untrackable": "degrade" },
-  "tasks": {
+  "check": {
     "banner-fresh": {
-      "run": ["bun", "scripts/banner.ts", "--check"],
-      "inputs": ["scripts/banner.ts", ".github/banner.svg", "packages/libraries/ts/node/starlight-luau/package.json"],
-      "check": true,
+      "run": ["bun", "packages/libraries/ts/node/starlight-luau/scripts/banner.effect.ts", "--check"],
+      "inputs": [
+        "packages/libraries/ts/node/starlight-luau/scripts/banner.effect.ts",
+        ".github/banner.svg",
+        "packages/libraries/ts/node/starlight-luau/package.json",
+      ],
     },
+  },
+  "commands": {
     "banner": {
-      "run": ["bun", "scripts/banner.ts"],
-      "mode": "live",
+      "run": ["bun", "packages/libraries/ts/node/starlight-luau/scripts/banner.effect.ts"],
     },
     "snapshots": {
       "run": ["bun", "packages/libraries/ts/node/starlight-luau/src/testing/update-snapshots.effect.ts"],
-      "mode": "live",
     },
   },
 }

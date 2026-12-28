@@ -67,7 +67,7 @@ The plugin needs two things: the package itself, and Luau's own `luau-ast` execu
    ```
 
    Each release is also attached to its [GitHub release](https://github.com/Braden1996/starlight-luau/releases) as a
-   tarball with a `SHA256SUMS` file, and npm versions carry provenance from the release workflow.
+   tarball with a `SHA256SUMS` file. Versions published through GitHub Actions also include npm provenance.
 
 2. Pin `luau-ast`. It is part of every [Luau release](https://github.com/luau-lang/luau/releases) (0.747 or later).
    With [mise](https://mise.jdx.dev), add it to `mise.toml` and lock its checksums:

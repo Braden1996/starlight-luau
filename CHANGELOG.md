@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-28
+
+### Changed
+
+- Route helpers now expose read-only callbacks. The generated page paths and anchors stay the same.
+- Sergeant 0.34.1 checks the generated banner, the repository fixtures and the declared Luau parser dependency.
+
 ## [0.3.1] - 2026-12-18
 
 ### Changed
@@ -47,7 +54,8 @@ All notable changes to this project are documented here. The format follows
 - Examples from colocated unit tests: test names as behaviour descriptions and test bodies as code.
 - `generateApi`, for building pages without the plugin.
 
-[Unreleased]: https://github.com/Braden1996/starlight-luau/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/Braden1996/starlight-luau/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/Braden1996/starlight-luau/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/Braden1996/starlight-luau/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Braden1996/starlight-luau/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Braden1996/starlight-luau/compare/v0.1.0...v0.2.0

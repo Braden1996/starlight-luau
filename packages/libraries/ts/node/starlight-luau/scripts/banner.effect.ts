@@ -1,10 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const OUTPUT = fileURLToPath(new URL("../.github/banner.svg", import.meta.url));
-const PACKAGE_JSON = fileURLToPath(
-  new URL("../packages/libraries/ts/node/starlight-luau/package.json", import.meta.url),
-);
+const OUTPUT = fileURLToPath(new URL("../../../../../../.github/banner.svg", import.meta.url));
+const PACKAGE_JSON = fileURLToPath(new URL("../package.json", import.meta.url));
 const MONO = "'JetBrains Mono','Cascadia Code',Consolas,monospace";
 const SANS = "'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif";
 

@@ -30,7 +30,7 @@ function Inventory.new<T>(capacity: number, ...: T): Inventory<T>
 end
 
 function Inventory.first<I>(inventory: I): ItemOf<I>?
-	return (inventory :: any).items[1]
+	return (inventory :: I & { read items: { ItemOf<I> } }).items[1]
 end
 
 function Inventory.each<T, A...>(inventory: Inventory<T>, visit: Visitor<T, A...>, ...: A...): (number, boolean)
@@ -49,9 +49,9 @@ function Inventory.each<T, A...>(inventory: Inventory<T>, visit: Visitor<T, A...
 end
 
 function Inventory.stamp<T>(value: T, stamp: number): Stamped<T>
-	local stamped = table.clone(value :: any)
+	local stamped = table.clone(value :: T & { [string]: unknown })
 	stamped.stamp = stamp
-	return stamped
+	return stamped :: Stamped<T>
 end
 
 function Inventory.place(shape: Shape.Shape, x: number, y: number): Placement

@@ -80,8 +80,8 @@ describe("status options", () => {
       }),
     ).toThrow("non-empty");
     expect(() => resolveOptions({ source: "src", status: { ...status, file: "" } })).toThrow("`status.file`");
-    const odd = { label: "Odd" };
-    Object.assign(odd, { tone: "purple" });
+    const invalidLevel = { label: "Odd", tone: "purple" };
+    const odd: { readonly label: string } = invalidLevel;
     expect(() => resolveOptions({ source: "src", status: { file: "status.json", levels: { odd } } })).toThrow(
       'tone "purple"',
     );

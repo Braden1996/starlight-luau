@@ -8,8 +8,8 @@ interface RouteOptions {
 
 export interface Routes {
   readonly indexPage: string;
-  modulePage(module: ModuleApi): string;
-  entryHref(module: ModuleApi, entry: FunctionEntry | TypeEntry): string;
+  readonly modulePage: (module: ModuleApi) => string;
+  readonly entryHref: (module: ModuleApi, entry: FunctionEntry | TypeEntry) => string;
 }
 
 function trimSlashes(path: string): string {

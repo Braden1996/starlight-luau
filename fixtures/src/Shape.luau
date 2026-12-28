@@ -29,7 +29,7 @@ function Shape.area(shape: Shape): number
 end
 
 function Shape.kind<S>(shape: S): KindOf<S>
-	return (shape :: any).kind
+	return (shape :: S & { read kind: KindOf<S> }).kind
 end
 
 return Shape
