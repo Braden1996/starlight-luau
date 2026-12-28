@@ -11,10 +11,10 @@
       "packages/runtimes/*"
     ],
     "catalog": {
-      "@astrojs/starlight": "0.43.1",
-      "@types/bun": "1.4.4",
-      "@types/node": "26.6.6",
-      "astro": "7.4.12"
+      "@astrojs/starlight": "0.43.3",
+      "@types/bun": "1.5.0",
+      "@types/node": "26.6.12",
+      "astro": "7.5.2"
     }
   },
   "devDependencies": {
@@ -24,7 +24,7 @@
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "syncpack": "15.6.0",
-    "oxlint": "1.95.0",
-    "oxlint-tsgolint": "7.0.2009"
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000"
   }
 }
